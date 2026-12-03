@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บันทึกงานฝึกงานสหกิจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-alt:#f5f5f7; --ink:#1d1d1f; --ink-2:#424245; --muted:#86868b;
+    --line:#d2d2d7; --line-soft:#e8e8ed; --blue:#0071e3; --blue-hover:#0077ed;
+    --green:#248a3d; --amber:#b25000; --red:#d70015;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Sarabun", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+
+  /* Global nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line-soft)}
+  nav .inner{max-width:1024px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px}
+  nav .brand{font-weight:600;letter-spacing:-.01em}
+  nav .links{display:flex;gap:22px;color:var(--ink-2)}
+  nav .links a{color:var(--ink-2)}
+  nav .links a:hover{color:var(--ink)}
+
+  /* Hero */
+  .hero{text-align:center;padding:88px 22px 64px;background:var(--bg)}
+  .hero .eyebrow{font-size:19px;font-weight:600;color:var(--muted);margin:0 0 6px}
+  .hero h1{font-size:64px;line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:0}
+  .hero p{font-size:21px;color:var(--ink-2);margin:18px auto 0;max-width:640px;font-weight:400;letter-spacing:-.012em}
+  .hero .period{font-size:15px;color:var(--muted);margin-top:22px}
+
+  /* Stats strip */
+  .stats{max-width:1024px;margin:0 auto 24px;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--bg-alt);border-radius:18px;padding:26px 22px;text-align:center}
+  .stat .num{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+  .stat .lbl{font-size:14px;color:var(--muted);margin-top:8px}
+  .stat.green .num{color:var(--green)}
+  .stat.amber .num{color:var(--amber)}
+  .stat.red .num{color:var(--red)}
+
+  /* Section */
+  section{max-width:1024px;margin:0 auto;padding:72px 22px}
+  section + section{border-top:1px solid var(--line-soft)}
+  .sec-title{font-size:40px;font-weight:600;letter-spacing:-.025em;margin:0 0 8px;line-height:1.1}
+  .sec-sub{font-size:19px;color:var(--muted);margin:0 0 36px}
+
+  /* Form card */
+  .card{background:var(--bg-alt);border-radius:22px;padding:32px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 16px}
+  .f{display:flex;flex-direction:column;gap:8px}
+  .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+  label{font-size:13px;color:var(--muted);font-weight:500}
+  input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:box-shadow .15s,border-color .15s;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+  textarea{resize:vertical;min-height:110px;line-height:1.5}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+  .submit{grid-column:span 6;display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:4px}
+  .hint{font-size:13px;color:var(--muted);margin-right:auto}
+
+  /* Buttons */
+  .btn{font:inherit;font-size:17px;font-weight:400;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:var(--blue);color:#fff;transition:background .15s}
+  .btn:hover{background:var(--blue-hover)}
+  .btn.link{background:none;color:var(--blue);padding:12px 6px}
+  .btn.link:hover{text-decoration:underline;background:none}
+
+  /* Toolbar */
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+  .search{flex:1;min-width:220px;max-width:380px}
+  .search input{border-radius:999px;background:var(--bg-alt);border-color:transparent;padding:11px 18px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .filters select{width:auto;min-width:150px;border-radius:999px;background-color:var(--bg-alt);border-color:transparent;padding:10px 34px 10px 16px;font-size:15px}
+
+  /* Journal entries */
+  .day{margin-bottom:44px}
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .day-head h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0}
+  .day-head span{color:var(--muted);font-size:15px}
+  .entry{background:var(--bg-alt);border-radius:20px;padding:24px 26px;margin-bottom:12px}
+  .entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .entry h4{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0 0 8px;line-height:1.3}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+  .pill{padding:4px 12px;border-radius:999px;background:#fff;color:var(--ink-2);font-weight:500;border:1px solid var(--line-soft)}
+  .pill.green{color:var(--green);background:#e9f7ec;border-color:transparent}
+  .pill.amber{color:var(--amber);background:#fff4e5;border-color:transparent}
+  .pill.red{color:var(--red);background:#fdecee;border-color:transparent}
+  .detail{font-size:16px;color:var(--ink-2);margin-top:14px;white-space:pre-wrap;line-height:1.55}
+  .detail-label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:16px 0 4px}
+  .actions{display:flex;gap:4px;flex-shrink:0}
+  .actions button{background:none;border:0;color:var(--blue);font:inherit;font-size:14px;cursor:pointer;padding:6px 8px;border-radius:8px}
+  .actions button:hover{background:rgba(0,113,227,.08)}
+  .actions button.del{color:var(--red)}
+  .actions button.del:hover{background:rgba(215,0,21,.08)}
+  .empty{text-align:center;color:var(--muted);font-size:21px;padding:80px 0}
+
+  /* Bars */
+  .bar{display:grid;grid-template-columns:150px 1fr 90px;gap:18px;align-items:center;padding:14px 0;font-size:17px}
+  .bar .n{text-align:right;color:var(--muted);font-size:15px}
+  .track{height:8px;background:var(--line-soft);border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:var(--blue);border-radius:999px;transition:width .5s cubic-bezier(.22,.61,.36,1)}
+
+  footer{max-width:1024px;margin:0 auto;padding:28px 22px 48px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* Animations */
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .hero .eyebrow{animation:rise .9s cubic-bezier(.22,.61,.36,1) .05s both}
+  .hero h1{animation:rise 1s cubic-bezier(.22,.61,.36,1) .15s both}
+  .hero > p{animation:rise 1s cubic-bezier(.22,.61,.36,1) .3s both}
+  .hero .period{animation:rise 1s cubic-bezier(.22,.61,.36,1) .45s both}
+  nav{animation:fadeIn .6s ease both}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  .stat.reveal{transition-delay:calc(var(--i,0) * 90ms)}
+  .entry.reveal{transition-duration:.7s}
+  .entry{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,background-color .35s ease}
+  .entry:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.07);background:#f0f0f3}
+  .entry.reveal.in:hover{transform:translateY(-3px)}
+  .btn{transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:scale(1.03);box-shadow:0 6px 18px rgba(0,113,227,.25)}
+  .btn:active{transform:scale(.97)}
+  .actions button{transition:background .2s ease,color .2s ease}
+  .pill{transition:background-color .4s ease,color .4s ease}
+  input,select,textarea{transition:box-shadow .25s ease,border-color .25s ease}
+  .stat{transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+  .stat:hover{transform:translateY(-4px)}
+  .fill{transition:width 1.2s cubic-bezier(.22,.61,.36,1)}
+  .day-head h3{transition:color .3s ease}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  @media (max-width:800px){
+    .hero h1{font-size:44px}
+    .hero{padding:64px 22px 48px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .sec-title{font-size:32px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .c2,.c3,.c4,.c6,.submit{grid-column:span 2}
+    .bar{grid-template-columns:100px 1fr 70px}
+    nav .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="brand">บันทึกงานฝึกงาน</span>
+    <div class="links">
+      <a href="#write">เขียนบันทึก</a>
+      <a href="#journal">ย้อนดู</a>
+      <a href="#summary">สรุป</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">Cooperative Education</p>
+  <h1>บันทึกทุกวัน<br>ที่ฝึกงาน</h1>
+  <p>จดไว้ว่าวันนี้ทำอะไรบ้าง ผลเป็นอย่างไร เพื่อให้กลับมาอ่านได้ทุกเมื่อ</p>
+  <div class="period">23 พฤศจิกายน 2569 – 31 มีนาคม 2570 · เวลาปฏิบัติงาน 09:00 – 18:00</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num" id="sTotal">0</div><div class="lbl">บันทึกทั้งหมด</div></div>
+  <div class="stat green"><div class="num" id="sDone">0</div><div class="lbl">เสร็จแล้ว</div></div>
+  <div class="stat amber"><div class="num" id="sProg">0</div><div class="lbl">กำลังดำเนินการ</div></div>
+  <div class="stat red"><div class="num" id="sTodo">0</div><div class="lbl">รอดำเนินการ</div></div>
+</div>
+
+<section id="write">
+  <h2 class="sec-title">วันนี้ทำอะไรบ้าง</h2>
+  <p class="sec-sub">เขียนสิ่งที่ทำ ผลที่ได้ และสิ่งที่ต้องติดตามต่อ</p>
+  <form id="form" class="card" autocomplete="off">
+    <div class="grid">
+      <div class="f c2"><label for="date">วันที่</label><input type="date" id="date" required></div>
+      <div class="f c4"><label for="task">หัวข้องานหลัก</label><input type="text" id="task" placeholder="เช่น ตรวจสอบ log ระบบ IT Support" required></div>
+
+      <div class="f c2"><label for="category">หมวดงาน</label>
+        <select id="category"><option>งานประจำ</option><option>งานโปรเจกต์</option><option>ประชุม</option><option>เรียนรู้</option><option>อื่นๆ</option></select></div>
+      <div class="f c2"><label for="status">สถานะ</label>
+        <select id="status"><option>เสร็จแล้ว</option><option>กำลังดำเนินการ</option><option selected>รอดำเนินการ</option></select></div>
+      <div class="f c2"><label for="priority">ความสำคัญ</label>
+        <select id="priority"><option>สูง</option><option selected>กลาง</option><option>ต่ำ</option></select></div>
+
+      <div class="f c6"><label for="detail">สิ่งที่ทำ</label><textarea id="detail" placeholder="เล่ารายละเอียดว่าทำอะไรไปบ้าง ทำอย่างไร"></textarea></div>
+      <div class="f c3"><label for="result">ผลลัพธ์ / สิ่งที่ได้เรียนรู้</label><textarea id="result" style="min-height:90px" placeholder="ผลที่ได้ หรือสิ่งที่เรียนรู้"></textarea></div>
+      <div class="f c3"><label for="note">หมายเหตุ / สิ่งที่ต้องติดตามต่อ</label><textarea id="note" style="min-height:90px" placeholder="ไม่บังคับ"></textarea></div>
+
+      <div class="submit">
+        <span class="hint" id="hint"></span>
+        <button class="btn" type="submit">บันทึก</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section id="journal">
+  <h2 class="sec-title">ย้อนดูบันทึก</h2>
+  <p class="sec-sub">เรียงจากวันล่าสุด ค้นหาได้จากหัวข้อหรือเนื้อหา</p>
+  <div class="toolbar">
+    <div class="search"><input type="search" id="q" placeholder="ค้นหาบันทึก"></div>
+    <div class="filters">
+      <select id="fStatus"><option value="">ทุกสถานะ</option><option>เสร็จแล้ว</option><option>กำลังดำเนินการ</option><option>รอดำเนินการ</option></select>
+      <select id="fCategory"><option value="">ทุกหมวดงาน</option><option>งานประจำ</option><option>งานโปรเจกต์</option><option>ประชุม</option><option>เรียนรู้</option><option>อื่นๆ</option></select>
+      <button class="btn link" id="exportBtn" type="button">ส่งออก CSV</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="summary">
+  <h2 class="sec-title">สรุปตามหมวดงาน</h2>
+  <p class="sec-sub">สัดส่วนบันทึกแยกตามหมวดงานทั้งหมด</p>
+  <div id="bars"></div>
+</section>
+
+<footer>
+  <span>ข้อมูลถูกบันทึกไว้ในเบราว์เซอร์นี้ ส่งออก CSV เป็นระยะเพื่อเก็บสำรอง</span>
+  <span>ใช้ได้ทั้งคอมพิวเตอร์และมือถือ</span>
+</footer>
+
+<script>
+  const KEY = "internship_journal_v1";
+  let entries = [];
+  try { entries = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { entries = []; }
+
+  const $ = id => document.getElementById(id);
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch (e) {} };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+  const STATUSES = ["รอดำเนินการ","กำลังดำเนินการ","เสร็จแล้ว"];
+  const CATS = ["งานประจำ","งานโปรเจกต์","ประชุม","เรียนรู้","อื่นๆ"];
+
+  const statusCls = s => s === "เสร็จแล้ว" ? "green" : s === "กำลังดำเนินการ" ? "amber" : "red";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmtDate = iso => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${Number(y) + 543}`; };
+  const dayName = iso => DAYS[new Date(iso + "T00:00:00").getDay()];
+
+  function renderStats() {
+    countUp($("sTotal"), entries.length);
+    countUp($("sDone"), entries.filter(t => t.status === "เสร็จแล้ว").length);
+    countUp($("sProg"), entries.filter(t => t.status === "กำลังดำเนินการ").length);
+    countUp($("sTodo"), entries.filter(t => t.status === "รอดำเนินการ").length);
+  }
+
+  function renderList() {
+    const q = $("q").value.trim().toLowerCase();
+    const fs = $("fStatus").value, fc = $("fCategory").value;
+    const items = entries
+      .filter(t => (!fs || t.status === fs) && (!fc || t.category === fc))
+      .filter(t => !q || [t.task, t.detail, t.result, t.note].join(" ").toLowerCase().includes(q))
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    if (!items.length) {
+      $("list").innerHTML = `<div class="empty">${entries.length ? "ไม่พบบันทึกที่ตรงกับตัวกรอง" : "ยังไม่มีบันทึก เริ่มเขียนวันแรกได้เลย"}</div>`;
+      return;
+    }
+    const groups = {};
+    items.forEach(t => (groups[t.date] ||= []).push(t));
+
+    $("list").innerHTML = Object.keys(groups).map(date => `
+      <div class="day reveal">
+        <div class="day-head">
+          <h3>${fmtDate(date)} · วัน${dayName(date)}</h3>
+          <span>${groups[date].length} บันทึก</span>
+        </div>
+        ${groups[date].map(t => `
+          <article class="entry reveal">
+            <div class="entry-top">
+              <div>
+                <h4>${esc(t.task)}</h4>
+                <div class="meta">
+                  <span class="pill">${esc(t.category)}</span>
+                  <span class="pill ${statusCls(t.status)}">${esc(t.status)}</span>
+                  <span class="pill">ความสำคัญ ${esc(t.priority)}</span>
+                </div>
+              </div>
+              <div class="actions">
+                <button data-edit="${t.id}">เปลี่ยนสถานะ</button>
+                <button class="del" data-del="${t.id}">ลบ</button>
+              </div>
+            </div>
+            ${t.detail ? `<div class="detail-label">สิ่งที่ทำ</div><div class="detail">${esc(t.detail)}</div>` : ""}
+            ${t.result ? `<div class="detail-label">ผลลัพธ์ / สิ่งที่ได้เรียนรู้</div><div class="detail">${esc(t.result)}</div>` : ""}
+            ${t.note ? `<div class="detail-label">หมายเหตุ</div><div class="detail">${esc(t.note)}</div>` : ""}
+          </article>`).join("")}
+      </div>`).join("");
+  }
+
+  function renderBars() {
+    const counts = CATS.map(c => entries.filter(t => t.category === c).length);
+    const total = entries.length || 1;
+    $("bars").innerHTML = CATS.map((c, i) => `
+      <div class="bar">
+        <div>${c}</div>
+        <div class="track"><div class="fill" data-w="${(counts[i] / total) * 100}%" style="width:0"></div></div>
+        <div class="n">${counts[i]} บันทึก</div>
+      </div>`).join("");
+    fillBars();
+  }
+
+  function renderAll() { renderStats(); renderList(); renderBars(); observeReveal(); }
+
+  $("date").value = new Date().toISOString().slice(0, 10);
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    entries.push({
+      id: uid(),
+      date: $("date").value,
+      task: $("task").value.trim(),
+      category: $("category").value,
+      status: $("status").value,
+      priority: $("priority").value,
+      detail: $("detail").value.trim(),
+      result: $("result").value.trim(),
+      note: $("note").value.trim()
+    });
+    persist();
+    $("task").value = ""; $("detail").value = ""; $("result").value = ""; $("note").value = "";
+    $("hint").textContent = "บันทึกแล้ว";
+    setTimeout(() => $("hint").textContent = "", 2200);
+    renderAll();
+  });
+
+  $("list").addEventListener("click", e => {
+    const del = e.target.closest("[data-del]");
+    const edit = e.target.closest("[data-edit]");
+    if (del && confirm("ลบบันทึกนี้?")) {
+      entries = entries.filter(t => t.id !== del.dataset.del);
+      persist(); renderAll();
+    }
+    if (edit) {
+      const t = entries.find(x => x.id === edit.dataset.edit);
+      t.status = STATUSES[(STATUSES.indexOf(t.status) + 1) % STATUSES.length];
+      persist(); renderAll();
+    }
+  });
+
+  $("q").addEventListener("input", renderList);
+  $("fStatus").addEventListener("change", renderList);
+  $("fCategory").addEventListener("change", renderList);
+
+  $("exportBtn").addEventListener("click", () => {
+    const head = ["วันที่","วัน","หัวข้องาน","หมวดงาน","สถานะ","ความสำคัญ","สิ่งที่ทำ","ผลลัพธ์","หมายเหตุ"];
+    const rows = entries.slice().sort((a, b) => a.date.localeCompare(b.date)).map(t =>
+      [fmtDate(t.date), dayName(t.date), t.task, t.category, t.status, t.priority, t.detail, t.result, t.note]
+        .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+    const csv = "\uFEFF" + [head.join(","), ...rows].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "internship_journal.csv";
+    a.click();
+  });
+
+  /* ---------- Animation helpers ---------- */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function countUp(el, to) {
+    if (reduceMotion) { el.textContent = to; return; }
+    const from = parseInt(el.textContent, 10) || 0;
+    if (from === to) return;
+    const start = performance.now(), dur = 900;
+    const step = now => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * eased);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        revealIO.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  function observeReveal() {
+    document.querySelectorAll(".reveal:not(.in)").forEach((el, i) => {
+      el.style.setProperty("--i", i % 6);
+      if (reduceMotion) el.classList.add("in");
+      else revealIO.observe(el);
+    });
+  }
+
+  function fillBars() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll(".fill[data-w]").forEach(f => f.style.width = f.dataset.w);
+    }));
+  }
+
+  document.querySelectorAll("section, footer, .stats").forEach(el => el.classList.add("reveal"));
+
+  renderAll();
+</script>
+</body>
+</html>
